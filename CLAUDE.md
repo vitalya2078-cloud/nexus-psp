@@ -27,3 +27,65 @@
 
 ## Работа по ТЗ
 - Когда ТЗ утверждено и пользователь сказал «делай» — выполнять все шаги ТЗ за один заход, с проверкой и сборкой APK в конце.
+
+## Resource-Efficient Development Rules
+
+### 1. Model and reasoning efficiency
+- Use Sonnet for routine implementation, UI changes, bug fixes, refactoring and testing.
+- Reserve Opus for complex architecture, difficult debugging, performance analysis and cross-module decisions.
+- Do not use maximum reasoning effort by default.
+- Use the lowest effort level that can reliably complete the task.
+- Do not overthink straightforward changes.
+
+### 2. Repository exploration
+- Never scan the entire repository unless explicitly necessary.
+- Start by identifying the files directly related to the task.
+- Read only the relevant code and its dependencies.
+- Do not reread unchanged files without a concrete reason.
+- Use targeted searches instead of dumping entire directories or files.
+- Exclude build outputs, caches, generated files and dependencies from unnecessary searches.
+
+### 3. Implementation
+- Prefer the smallest correct implementation.
+- Avoid unrelated refactoring and speculative improvements.
+- Do not rewrite working components without a clear reason.
+- Do not create duplicate implementations of existing functionality.
+- Reuse existing architecture, utilities and components.
+- Keep changes limited to the approved scope.
+- For changes affecting multiple modules, prepare a concise plan before implementation.
+
+### 4. Tool usage
+- Use terminal commands and scripts for simple deterministic operations.
+- Do not invoke agents for tasks that can be completed directly.
+- Do not launch parallel agents unless their tasks are independent and parallel execution provides a real benefit.
+- Avoid unnecessary web searches and MCP calls.
+- Do not run full builds repeatedly after minor changes.
+- Run targeted tests first and full verification when justified.
+
+### 5. Context management
+- Keep the conversation focused on one task.
+- When switching to an unrelated task, recommend starting a fresh session.
+- Use compact summaries when continuing long tasks.
+- Do not repeat project information already available in CLAUDE.md or project documentation.
+- Keep project documentation concise and up to date.
+
+### 6. Output
+- Keep progress reports short.
+- Do not print entire files or large logs unless requested.
+- Summarize only important changes.
+- Report modified files, tests performed and remaining issues.
+- Never claim a test or build succeeded unless it actually ran successfully.
+
+### 7. Quality protection
+- Efficiency must never override correctness.
+- Never skip necessary tests, security checks or important validation.
+- If a task is ambiguous or has architectural consequences, ask before making risky changes.
+- If a cheaper approach is likely to reduce quality, explain why and use the appropriate model or effort level.
+
+### 8. Task completion
+At the end of each task:
+1. Summarize what was implemented.
+2. List modified files.
+3. Report verification results.
+4. Record only important persistent project decisions.
+5. Avoid unnecessary follow-up exploration.
